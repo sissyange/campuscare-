@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Appointment - CampusCare+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background: linear-gradient(135deg, #F4C2A1 0%, #E8B896 50%, #D4A574 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    background: rgba(255, 245, 238, 0.95);
+    color: #5D4037;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(93, 64, 55, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.back-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #8B4513;
+    font-size: 20px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(139, 69, 19, 0.1);
+}
+
+.header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #5D4037;
+}
+
+.welcome-text {
+    font-size: 14px;
+    color: #8B4513;
+    font-weight: 500;
+}
+
+/* Main Container */
+.main-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Form Card */
+.form-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(93, 64, 55, 0.1);
+    margin-bottom: 20px;
+}
+
+.form-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #5D4037;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5D4037;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #E8D5C4;
+    border-radius: 12px;
+    background: white;
+    color: #5D4037;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #8B4513;
+    box-shadow: 0 0 0 4px rgba(139, 69, 19, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    background: linear-gradient(135deg, #8B4513 0%, #6E3510 100%);
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Success Message */
+.success-msg {
+    background: #E8F5E9;
+    color: #2E7D32;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    z-index: 400;
+    animation: slideIn 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.toast.active {
+    display: flex;
+}
+
+.toast.error {
+    background: #f44336;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .main-container {
+        padding: 15px;
+    }
+    
+    .form-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    <h2><i class="fas fa-calendar-plus" style="color: #8B4513;"></i> Book Appointment</h2>
+    <p class="welcome-text" id="welcomeMsg">Welcome, Student</p>
+</div>
+
+<div class="main-container">
+
+    <!-- Success Message -->
+    <div class="success-msg" id="successMsg">
+        <i class="fas fa-check-circle"></i>
+        <span>Appointment booked successfully!</span>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="form-card">
+        <div class="form-title">
+            <i class="fas fa-calendar-alt"></i> Schedule Details
+        </div>
+        
+        <div class="form-group">
+            <label for="apptDate">Date</label>
+            <input type="date" id="apptDate" min="">
+        </div>
+
+        <div class="form-group">
+            <label for="apptTime">Time</label>
+            <input type="time" id="apptTime">
+        </div>
+
+        <div class="form-group">
+            <label for="apptReason">Chief Complaint / Reason</label>
+            <textarea id="apptReason" placeholder="e.g. Fever, Headache, Check-up, Medical Certificate..."></textarea>
+        </div>
+
+        <button class="submit-btn" onclick="bookAppointment()">
+            <i class="fas fa-check"></i> Confirm Booking
+        </button>
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Success!</span></div>
+
+<script>
+// Global variable para sa logged student
+let loggedStudent = null;
+
+// Load logged-in student
+function init() {
+    loggedStudent = JSON.parse(localStorage.getItem("loggedStudent"));
+    
+    if(!loggedStudent){
+        window.location.href = "student-login.html";
+        return;
+    }
+    
+    document.getElementById("welcomeMsg").innerHTML = 
+        'Welcome, <strong>' + (loggedStudent.firstname || "Student") + '</strong>';
+    
+    // Set minimum date to today
+    let today = new Date().toISOString().split('T')[0];
+    document.getElementById('apptDate').setAttribute('min', today);
+}
+
+function goBack() {
+    window.location.href = "student-dashboard.html";
+}
+
+// Toast function
+function showToast(msg, isError = false) {
+    let t = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    t.className = isError ? "toast error active" : "toast active";
+    setTimeout(() => t.classList.remove("active"), 3000);
+}
+
+function bookAppointment(){
+    let date = document.getElementById("apptDate").value;
+    let time = document.getElementById("apptTime").value;
+    let reason = document.getElementById("apptReason").value.trim();
+
+    // Validation
+    if(date === "" || time === "" || reason === ""){
+        showToast("Please fill out all fields.", true);
+        return;
+    }
+
+    // Check if date is not in the past
+    let selectedDate = new Date(date);
+    let today = new Date();
+    today.setHours(0,0,0,0);
+    
+    if(selectedDate < today){
+        showToast("Please select a future date.", true);
+        return;
+    }
+
+    // Check if student already has a pending/accepted appointment for this date
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    let existingAppt = appointments.find(a => 
+        a.studentId === loggedStudent.studentid && 
+        a.date === date && 
+        (a.status === "Pending" || a.status === "Accepted")
+    );
+    
+    if(existingAppt){
+        showToast("You already have an appointment for this date. Please cancel it first or choose a different date.", true);
+        return;
+    }
+
+    // Create appointment ID
+    let appointmentId = Date.now();
+
+    // Create appointment object with complete info for staff-appointment compatibility
+    let appointment = {
+        id: appointmentId,
+        studentId: loggedStudent.studentid,
+        studentName: loggedStudent.firstname + " " + loggedStudent.lastname,
+        studentFirstName: loggedStudent.firstname,
+        studentLastName: loggedStudent.lastname,
+        studentCourse: loggedStudent.course || 'N/A',
+        studentYear: loggedStudent.year || 'N/A',
+        studentSex: loggedStudent.sex || 'N/A',
+        studentContact: loggedStudent.contact || 'N/A',
+        studentEmail: loggedStudent.email || 'N/A',
+        studentBirthdate: loggedStudent.birthdate || '',
+        date: date,
+        time: time,
+        chiefComplaint: reason,
+        reason: reason,
+        status: "Pending",
+        createdAt: new Date().toISOString()
+    };
+
+    // Save to appointments array
+    appointments.push(appointment);
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    // Also add to queue as RESERVED (for queue-status compatibility)
+    let queue = JSON.parse(localStorage.getItem("queue")) || [];
+    queue.push({
+        id: Date.now() + Math.random(),
+        appointmentId: appointmentId,
+        studentId: loggedStudent.studentid,
+        studentName: loggedStudent.firstname + " " + loggedStudent.lastname,
+        studentCourse: loggedStudent.course || 'N/A',
+        date: date,
+        time: time,
+        status: 'reserved',
+        chiefComplaint: reason,
+        queueNumber: null,
+        addedAt: new Date().toISOString()
+    });
+    localStorage.setItem("queue", JSON.stringify(queue));
+
+    // Show success message
+    let successMsg = document.getElementById("successMsg");
+    successMsg.style.display = "flex";
+    setTimeout(() => {
+        successMsg.style.display = "none";
+    }, 3000);
+
+    // Clear form
+    document.getElementById("apptDate").value = "";
+    document.getElementById("apptTime").value = "";
+    document.getElementById("apptReason").value = "";
+    
+    showToast("Appointment booked successfully!");
+}
+
+// Initialize when page loads
+window.onload = init;
+
+// Allow Enter key to submit
+document.addEventListener('DOMContentLoaded', function() {
+    let reasonField = document.getElementById("apptReason");
+    if(reasonField) {
+        reasonField.addEventListener("keypress", function(event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                bookAppointment();
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>

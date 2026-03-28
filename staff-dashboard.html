@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CampusCare+ Staff Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#D4A574">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F4C2A1 0%, #E8B896 50%, #D4A574 100%);
+    padding: 15px;
+    overflow-x: hidden;
+}
+
+/* Main Container - Same card style as login */
+.main-container {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background: rgba(255, 245, 238, 0.95);
+    border-radius: 24px;
+    box-shadow: 0 25px 80px rgba(93, 64, 55, 0.2),
+                0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.6s ease-out;
+    overflow: hidden;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header Section - Same as dashboard */
+.header-section {
+    background: linear-gradient(135deg, #8B4513 0%, #6E3510 100%);
+    padding: 25px 20px;
+    text-align: center;
+    color: white;
+}
+
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.logo-icon i {
+    font-size: 28px;
+    color: white;
+}
+
+.header-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.welcome-text {
+    font-size: 12px;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+/* Content Section */
+.content-section {
+    padding: 20px;
+}
+
+/* Stats Overview - Compact 3 boxes */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(93, 64, 55, 0.08);
+    border: 2px solid #E8D5C4;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #8B4513;
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+}
+
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin: 0 auto 8px;
+}
+
+.stat-icon.pending {
+    background: #FFF3E0;
+    color: #F57C00;
+}
+
+.stat-icon.accepted {
+    background: #E8F5E9;
+    color: #388E3C;
+}
+
+.stat-icon.completed {
+    background: #E3F2FD;
+    color: #1976D2;
+}
+
+.stat-label {
+    font-size: 9px;
+    color: #8B4513;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5D4037;
+    line-height: 1.2;
+}
+
+.stat-subtext {
+    font-size: 8px;
+    color: #8B4513;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+/* Menu Section */
+.menu-section {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(93, 64, 55, 0.08);
+    border: 2px solid #E8D5C4;
+}
+
+.menu-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #5D4037;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-title i {
+    color: #8B4513;
+}
+
+/* Menu Grid - 2 columns */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.menu-card {
+    background: linear-gradient(135deg, #FFF8F0 0%, #FAD8C1 100%);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 3px solid #8B4513;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    position: relative;
+}
+
+.menu-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+    border-color: #8B4513;
+}
+
+.menu-card:active {
+    transform: scale(0.98);
+}
+
+.menu-card.logout {
+    border-left-color: #C62828;
+    background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: center;
+    padding: 12px;
+}
+
+.menu-card.logout:hover {
+    border-color: #C62828;
+    background: linear-gradient(135deg, #FFCDD2 0%, #EF9A9A 100%);
+}
+
+.menu-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8B4513 0%, #6E3510 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+    position: relative;
+}
+
+.menu-card.logout .menu-icon-circle {
+    background: linear-gradient(135deg, #C62828 0%, #B71C1C 100%);
+    box-shadow: 0 4px 10px rgba(198, 40, 40, 0.3);
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+}
+
+.menu-card-content {
+    flex: 1;
+}
+
+.menu-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5D4037;
+    margin-bottom: 2px;
+}
+
+.menu-card-desc {
+    font-size: 10px;
+    color: #8B4513;
+    opacity: 0.9;
+}
+
+/* NOTIFICATION BADGE - Laging visible kung may laman */
+.notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    display: none; /* Hidden by default, shown via JS */
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    box-shadow: 0 3px 10px rgba(244, 67, 54, 0.4);
+    border: 2px solid white;
+    animation: pulse-badge 2s infinite;
+    z-index: 100;
+}
+
+.notification-badge.show {
+    display: flex !important;
+}
+
+@keyframes pulse-badge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+    
+    .main-container {
+        border-radius: 20px;
+    }
+    
+    .header-section {
+        padding: 20px 15px;
+    }
+    
+    .logo-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .logo-icon i {
+        font-size: 22px;
+    }
+    
+    .header-section h2 {
+        font-size: 18px;
+    }
+    
+    .content-section {
+        padding: 15px;
+    }
+    
+    .stats-section {
+        gap: 8px;
+    }
+    
+    .stat-card {
+        padding: 12px 6px;
+        border-radius: 10px;
+    }
+    
+    .stat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+    
+    .stat-value {
+        font-size: 18px;
+    }
+    
+    .menu-section {
+        padding: 15px;
+    }
+    
+    .menu-grid {
+        gap: 8px;
+    }
+    
+    .menu-card {
+        padding: 12px;
+        border-radius: 10px;
+    }
+    
+    .menu-icon-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+    
+    .menu-card-title {
+        font-size: 11px;
+    }
+    
+    .menu-card-desc {
+        font-size: 9px;
+    }
+    
+    .notification-badge {
+        font-size: 10px;
+        min-width: 20px;
+        height: 20px;
+        top: -5px;
+        right: -5px;
+    }
+}
+
+/* Larger screens */
+@media (min-width: 480px) {
+    .main-container {
+        max-width: 450px;
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="main-container">
+    <!-- Header Section -->
+    <div class="header-section">
+        <div class="logo-icon">
+            <i class="fas fa-user-md"></i>
+        </div>
+        <h2>CampusCare+</h2>
+        <p class="welcome-text" id="welcomeMsg">Welcome, Admin</p>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content-section">
+
+        <!-- Stats Overview -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-label">Pending</div>
+                <div class="stat-value" id="pendingCount">0</div>
+                <div class="stat-subtext">Awaiting</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon accepted">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-label">Accepted</div>
+                <div class="stat-value" id="acceptedCount">0</div>
+                <div class="stat-subtext">Approved</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon completed">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-label">Completed</div>
+                <div class="stat-value" id="completedCount">0</div>
+                <div class="stat-subtext">Finished</div>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <div class="menu-section">
+            <div class="menu-title">
+                <i class="fas fa-th-large"></i> Quick Menu
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-card" onclick="viewAppointments()">
+                    <div class="menu-icon-circle">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-title">All Appointments</div>
+                        <div class="menu-card-desc">Manage bookings</div>
+                    </div>
+                </div>
+                
+                <div class="menu-card" onclick="manageQueue()">
+                    <div class="menu-icon-circle">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-title">Queue Management</div>
+                        <div class="menu-card-desc">Handle patient queue</div>
+                    </div>
+                </div>
+                
+                <div class="menu-card" onclick="healthRecords()">
+                    <div class="menu-icon-circle">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-title">Health Records</div>
+                        <div class="menu-card-desc">View history</div>
+                    </div>
+                </div>
+                
+                <!-- Notifications with Badge -->
+                <div class="menu-card" onclick="viewNotifications()" id="notifCard">
+                    <div class="menu-icon-circle">
+                        <i class="fas fa-bell"></i>
+                        <!-- Notification Count Badge -->
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-title">Notifications</div>
+                        <div class="menu-card-desc" id="notifDesc">No new messages</div>
+                    </div>
+                </div>
+                
+                <div class="menu-card logout" onclick="logout()">
+                    <div class="menu-icon-circle">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-title">Log Out</div>
+                        <div class="menu-card-desc">Exit account</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// AUTO-LOGIN FOR STAFF (No need to register)
+function autoLoginStaff() {
+    // Check if already logged in
+    let loggedStaff = JSON.parse(localStorage.getItem("loggedStaff"));
+    
+    if(!loggedStaff){
+        // Auto-login with default credentials
+        let defaultStaff = {
+            email: "staff@gmail.com",
+            password: "staff123",
+            name: "Admin",
+            role: "Administrator",
+            autoLogged: true
+        };
+        
+        // Save to localStorage
+        localStorage.setItem("loggedStaff", JSON.stringify(defaultStaff));
+        loggedStaff = defaultStaff;
+    }
+    
+    // Display welcome message
+    document.getElementById("welcomeMsg").innerHTML = 
+        'Welcome, <strong>' + (loggedStaff.name || "Admin") + '</strong>';
+    
+    // Load dashboard data
+    loadDashboardData();
+    
+    // Load notification count immediately
+    updateNotificationBadge();
+    
+    // Check for new notifications every 5 seconds
+    setInterval(updateNotificationBadge, 5000);
+    
+    // Also update when page becomes visible again
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) {
+            updateNotificationBadge();
+        }
+    });
+}
+
+function loadDashboardData() {
+    // Get all appointments
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    
+    // Count by status
+    let pendingAppointments = appointments.filter(a => a.status === "Pending");
+    let acceptedAppointments = appointments.filter(a => a.status === "Accepted");
+    let completedAppointments = appointments.filter(a => a.status === "Completed");
+    
+    // Update stats
+    document.getElementById("pendingCount").textContent = pendingAppointments.length;
+    document.getElementById("acceptedCount").textContent = acceptedAppointments.length;
+    document.getElementById("completedCount").textContent = completedAppointments.length;
+}
+
+// UPDATE NOTIFICATION BADGE
+function updateNotificationBadge() {
+    // Get notifications from localStorage
+    let notifications = JSON.parse(localStorage.getItem("staffNotifications")) || [];
+    
+    // Count unread notifications (isRead = false or undefined)
+    let unreadCount = notifications.filter(n => !n.isRead && !n.read).length;
+    
+    const badge = document.getElementById("notificationBadge");
+    const desc = document.getElementById("notifDesc");
+    const card = document.getElementById("notifCard");
+    
+    if (unreadCount > 0) {
+        // Show badge with count
+        badge.textContent = unreadCount > 99 ? "99+" : unreadCount;
+        badge.classList.add("show");
+        
+        // Update description
+        desc.textContent = unreadCount + " new message" + (unreadCount > 1 ? "s" : "");
+        desc.style.color = "#f44336";
+        desc.style.fontWeight = "600";
+        
+        // Add highlight effect to card
+        card.style.borderLeftColor = "#f44336";
+        card.style.background = "linear-gradient(135deg, #FFEBEE 0%, #FAD8C1 100%)";
+    } else {
+        // Hide badge
+        badge.classList.remove("show");
+        
+        // Reset description
+        desc.textContent = "No new messages";
+        desc.style.color = "#8B4513";
+        desc.style.fontWeight = "400";
+        
+        // Reset card style
+        card.style.borderLeftColor = "#8B4513";
+        card.style.background = "linear-gradient(135deg, #FFF8F0 0%, #FAD8C1 100%)";
+    }
+}
+
+// Menu Functions
+function viewAppointments(){
+    window.location.href = "staff-appointments.html";
+}
+
+function manageQueue(){
+    window.location.href = "staff-queue-management.html";
+}
+
+function healthRecords(){
+    window.location.href = "staff-health-records.html";
+}
+
+function viewNotifications(){
+    // Optional: Mark all as read when clicking (uncomment if desired)
+    // let notifications = JSON.parse(localStorage.getItem("staffNotifications")) || [];
+    // notifications.forEach(n => n.isRead = true);
+    // localStorage.setItem("staffNotifications", JSON.stringify(notifications));
+    
+    window.location.href = "staff-notifications.html";
+}
+
+function logout(){
+    localStorage.removeItem("loggedStaff");
+    window.location.href = "staff-login.html";
+}
+
+// Initialize on page load
+window.onload = autoLoginStaff;
+</script>
+
+</body>
+</html>
